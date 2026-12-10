@@ -1848,8 +1848,9 @@ body.menu-open .header-actions { visibility: hidden; transition: visibility 0s; 
   padding: 40px var(--pad-x);
 }
 .site-footer__copy { margin: 0; font-size: 14px; line-height: 1.4; color: var(--stone-100); }
-.site-footer__links { display: flex; gap: 24px; }
-.site-footer__links a { font-size: 14px; line-height: 1.4; color: var(--stone-100); }
+/* 4 links (Terms, Operating rules, Cookies, Privacy): labels never break, the row wraps instead */
+.site-footer__links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px 24px; }
+.site-footer__links a { font-size: 14px; line-height: 1.4; color: var(--stone-100); white-space: nowrap; }
 .site-footer__links a:hover { color: var(--stone-100-50); }
 
 /* ====================================================================== */
@@ -1865,6 +1866,9 @@ body.menu-open .header-actions { visibility: hidden; transition: visibility 0s; 
 
 /* ---- Tablet (≤1199px): stack the two-column layouts ------------------- */
 @media (max-width: 1199px) {
+  /* footer: links go under the copyright line (they don't fit beside it any more) */
+  .site-footer { flex-direction: column; gap: 16px; }
+  .site-footer__links { justify-content: flex-start; }
   /* section rhythm: the 80px desktop padding (Figma 614:2617) stays 40px here */
   .offer { padding: 40px 0; }
   .pricing, .events { padding: 40px var(--pad-x); }
@@ -2116,8 +2120,8 @@ body.menu-open .header-actions { visibility: hidden; transition: visibility 0s; 
   border-top: 1px solid var(--stone-300);
   font-size: 13px; color: var(--stone-500);
 }
-.legal-footer nav { display: flex; gap: 16px; }
-.legal-footer a { color: var(--stone-500); }
+.legal-footer nav { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+.legal-footer a { color: var(--stone-500); white-space: nowrap; }
 .legal-footer a:hover { color: var(--stone-900); }
 
 /* ---- Cookie consent banner (built from the site's design components) ---- */

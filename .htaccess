@@ -43,6 +43,15 @@ ErrorDocument 404 /404.html
   Header unset X-Powered-By
 </IfModule>
 
+# ---- PDFs in docs/ open in the browser's built-in viewer ----------------
+# The page CSP above is meant for HTML; on a PDF response it can stop
+# Chrome's viewer (blank tab), so PDFs are served without it.
+<IfModule mod_headers.c>
+  <FilesMatch "(?i)\.pdf$">
+    Header always unset Content-Security-Policy
+  </FilesMatch>
+</IfModule>
+
 # ---- No directory listings ---------------------------------------------
 Options -Indexes
 

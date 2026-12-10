@@ -21,7 +21,7 @@
   <title>Error 404 — Jurkovičova Tepláreň</title>
   <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16.png" />
-  <link rel="stylesheet" href="/css/styles.css?v=20261118" />
+  <link rel="stylesheet" href="/css/styles.css?v=20261210" />
 </head>
 <body class="e404-body">
   <!-- Google Tag Manager (noscript) -->
@@ -67,6 +67,8 @@
   <footer class="site-footer">
     <p class="site-footer__copy"><span class="js-year">2026</span> © ALTO Real Estate. All rights reserved.</p>
     <nav class="site-footer__links">
+      <a href="/docs/jurkovicova-teplaren-vseobecne-obchodne-podmienky.pdf" target="_blank" rel="noopener" type="application/pdf">Terms &amp; conditions</a>
+      <a href="/docs/jurkovicova-teplaren-prevadzkovy-poriadok.pdf" target="_blank" rel="noopener" type="application/pdf">Operating rules</a>
       <a href="/cookies.html">Cookie settings</a>
       <a href="/privacy.html">Privacy policy</a>
     </nav>
@@ -77,6 +79,7 @@
     (function () {
       var sk = { title: "Ľutujeme, ale na tejto stránke sa nič nenachádza.", cta: "Späť na domovskú stránku",
                  contact: "Kontakt", copy: " © ALTO Real Estate. Všetky práva vyhradené.",
+                 terms: "Obchodné podmienky", rules: "Prevádzkový poriadok",
                  cookies: "Nastavenia cookies", privacy: "Zásady ochrany osobných údajov" };
       var isSK = true;
       try { isSK = localStorage.getItem("jt-lang") !== "en"; } catch (e) {}
@@ -89,8 +92,7 @@
         var copy = document.querySelector(".site-footer__copy");
         copy.innerHTML = '<span class="js-year"></span>' + sk.copy;
         var links = document.querySelectorAll(".site-footer__links a");
-        links[0].textContent = sk.cookies;
-        links[1].textContent = sk.privacy;
+        [sk.terms, sk.rules, sk.cookies, sk.privacy].forEach(function (t, i) { if (links[i]) links[i].textContent = t; });
       }
       var y = String(new Date().getFullYear());
       document.querySelectorAll(".js-year").forEach(function (el) { el.textContent = y; });

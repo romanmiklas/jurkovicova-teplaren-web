@@ -156,7 +156,7 @@
 
     /* footer */
     { sel: ".site-footer__copy", mode: "html", sk: "<span class=\"js-year\">2026</span> © ALTO Real Estate. Všetky práva vyhradené." },
-    { sel: ".site-footer__links a", mode: "text", list: true, sk: ["Nastavenia cookies", "Zásady ochrany osobných údajov"] }
+    { sel: ".site-footer__links a", mode: "text", list: true, sk: ["Obchodné podmienky", "Prevádzkový poriadok", "Nastavenia cookies", "Zásady ochrany osobných údajov"] }
   ];
 
   /* ---- pricing cards: full data per language (main.js renders these) ---- */
