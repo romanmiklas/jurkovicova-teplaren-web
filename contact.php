@@ -48,7 +48,7 @@ $CFG = [
   // Pages still cached in visitors' browsers from before the anti-spam update
   // post without a token. Until this date such posts are delivered with
   // "[SPAM?]" in the subject instead of being refused; afterwards refused.
-  'grace_until' => '2026-12-15',
+  'grace_until' => '2026-12-31',
 ];
 
 define('DATA_DIR', __DIR__ . '/.contact-data');
