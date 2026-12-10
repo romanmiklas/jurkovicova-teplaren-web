@@ -40,6 +40,9 @@ js/lenis.min.js   Lenis smooth scroll (vendored, desktop only)
 
 fonts/            APK Narrative Regular (licensed — do not redistribute outside this project)
 images/           optimised photos per section, SVG icons, favicons, og-share.jpg
+docs/             PDFs linked from the footer: terms & conditions (VOP) and operating rules
+                  (SK only). To update one, overwrite the file and keep its name, so the
+                  links the client shares keep working.
 ```
 
 Not in the repo (git-ignored, kept locally by the project owner): `_resources/` (font licence,
