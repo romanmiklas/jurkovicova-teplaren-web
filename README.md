@@ -40,8 +40,9 @@ js/lenis.min.js   Lenis smooth scroll (vendored, desktop only)
 
 fonts/            APK Narrative Regular (licensed — do not redistribute outside this project)
 images/           optimised photos per section, SVG icons, favicons, og-share.jpg
-docs/             PDFs linked from the footer: terms & conditions (VOP) and operating rules
-                  (SK only). To update one, overwrite the file and keep its name, so the
+docs/             PDFs linked from the footer: terms & conditions (VOP) and operating rules,
+                  each in SK and EN. The links carry data-href-sk / data-href-en and switch with
+                  the language. To update one, overwrite the file and keep its name, so the
                   links the client shares keep working.
 ```
 

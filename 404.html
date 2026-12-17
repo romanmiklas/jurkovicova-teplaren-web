@@ -67,8 +67,8 @@
   <footer class="site-footer">
     <p class="site-footer__copy"><span class="js-year">2026</span> © ALTO Real Estate. All rights reserved.</p>
     <nav class="site-footer__links">
-      <a href="/docs/jurkovicova-teplaren-vseobecne-obchodne-podmienky.pdf" target="_blank" rel="noopener" type="application/pdf">Terms &amp; conditions</a>
-      <a href="/docs/jurkovicova-teplaren-prevadzkovy-poriadok.pdf" target="_blank" rel="noopener" type="application/pdf">Operating rules</a>
+      <a href="/docs/jurkovicova-teplaren-vseobecne-obchodne-podmienky.pdf" data-href-sk="/docs/jurkovicova-teplaren-vseobecne-obchodne-podmienky.pdf" data-href-en="/docs/jurkovicova-teplaren-terms-and-conditions.pdf" target="_blank" rel="noopener" type="application/pdf">Terms &amp; conditions</a>
+      <a href="/docs/jurkovicova-teplaren-prevadzkovy-poriadok.pdf" data-href-sk="/docs/jurkovicova-teplaren-prevadzkovy-poriadok.pdf" data-href-en="/docs/jurkovicova-teplaren-operating-rules.pdf" target="_blank" rel="noopener" type="application/pdf">Operating rules</a>
       <a href="/cookies.html">Cookie settings</a>
       <a href="/privacy.html">Privacy policy</a>
     </nav>
@@ -93,6 +93,9 @@
         copy.innerHTML = '<span class="js-year"></span>' + sk.copy;
         var links = document.querySelectorAll(".site-footer__links a");
         [sk.terms, sk.rules, sk.cookies, sk.privacy].forEach(function (t, i) { if (links[i]) links[i].textContent = t; });
+      } else {
+        // footer PDFs (terms, operating rules) have their own English versions
+        document.querySelectorAll("a[data-href-en]").forEach(function (a) { a.setAttribute("href", a.getAttribute("data-href-en")); });
       }
       var y = String(new Date().getFullYear());
       document.querySelectorAll(".js-year").forEach(function (el) { el.textContent = y; });

@@ -24,6 +24,10 @@
       var en = localStorage.getItem("jt-lang") === "en";
       var url = en ? "https://www.altorealestate.sk/en/" : "https://www.altorealestate.sk";
       document.querySelectorAll(".about__brand, .contact__brand").forEach(function (a) { a.href = url; });
+      // footer PDFs (terms, operating rules): SK or EN version of the document
+      document.querySelectorAll("a[data-href-sk][data-href-en]").forEach(function (a) {
+        a.setAttribute("href", a.getAttribute(en ? "data-href-en" : "data-href-sk"));
+      });
     }
     apply();
     // re-apply after a language switch (i18n re-renders the footer copy + clears the year)
